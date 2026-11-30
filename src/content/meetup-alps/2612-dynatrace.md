@@ -20,7 +20,10 @@ talks:
     name: 'David Gstir'
     bio: "David Gstir is a security researcher and software engineer at sigma star gmbh with 15+ years of hands-on experience in designing, engineering and auditing software for various use cases. He obtained a master's degree in computer sciences from the University of Technology Graz, Austria where he specialized in IT security and cryptography."
     title: 'How to Accidentally Backdoor Your Fleet: OTA Edition'
-    description: ''
+    description: |
+      When a client asked why their embedded update solution accepted firmware signed by other leaf certs in their hierarchy besides just the update signing cert, I went down a rabbit hole. The result is CVE-2026-109399 and two more high-severity vulns.
+
+      This talk will walk through the bugs, the traps behind them, and what else is needed to get secure OTA updates for IoT devices. It will show why secure updates require far more than just a cryptographic signature. Join me to learn what to watch out for when building or integrating OTA tools so you don’t accidentally backdoor your own fleet.
     linkedin: 'david-g42'
     website: 'https://sigma-star.at'
 eventId: '2q0omnpsuiq1u5dil1v17bf5f7'
