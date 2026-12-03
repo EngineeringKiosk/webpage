@@ -43,12 +43,12 @@ talks:
     website: ''
 eventId: '5jacf53cc1ofo5f7u6d1tioicq'
 participants:
-  registered: 0
+  registered: 37
   present:
-    total: 0
-    male: 0
-    female: 0
-  newParticipants: 0
+    total: 20
+    male: 19
+    female: 1
+  newParticipants: null
 speakers:
   female: 0
   male: 1
