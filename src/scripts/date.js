@@ -29,6 +29,23 @@ export function formatDateWithoutWeekday(date, locale = 'de-DE') {
 	return new Date(date).toLocaleDateString(locale, options);
 }
 
+// Returns the date in the format "October 22nd"
+export function formatDateForSentence(date, locale = 'en-US') {
+	const d = new Date(date);
+
+	const month = d.toLocaleDateString(locale, { month: 'long' });
+	const day = d.getDate();
+
+	const suffix =
+		day % 10 === 1 && day !== 11 ? 'st' :
+		day % 10 === 2 && day !== 12 ? 'nd' :
+		day % 10 === 3 && day !== 13 ? 'rd' :
+		'th';
+
+	return `${month} ${day}${suffix}`;
+}
+
+
 // returns the anchor id used by MeetupListing/MeetupArchiveEvent so callers
 // can build links to a specific meetup, e.g. "meetup-29-april-2026"
 export function meetupArchiveAnchor(date) {
