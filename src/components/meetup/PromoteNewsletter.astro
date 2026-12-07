@@ -169,6 +169,7 @@ const locationURL = nextMeetup?.location.url;
     </style>
 </head>
 <body>
+    {nextMeetup ? (
     <table role="presentation">
         <tr>
             <td align="center" style="padding: 40px 16px;">
@@ -231,5 +232,8 @@ const locationURL = nextMeetup?.location.url;
             </td>
         </tr>
     </table>
+) : (
+    <p>No upcoming meetup is scheduled yet.</p>
+)}
 </body>
 </html>
