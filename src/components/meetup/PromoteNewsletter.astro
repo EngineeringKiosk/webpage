@@ -9,9 +9,10 @@ export interface Props {
 	meetupUrl: string;
 	ogImage: string;
 	teamSignoff: string;
+	languageNote?: string;
 }
 
-const { collectionName, meetupName, meetupCity, meetupUrl, ogImage, teamSignoff } = Astro.props;
+const { collectionName, meetupName, meetupCity, meetupUrl, ogImage, teamSignoff, languageNote } = Astro.props;
 const { getNextMeetup } = await createMeetupHelpers(collectionName);
 
 const title = `Social Media Post Meetup ${meetupName} - Engineering Kiosk - ${meetupCity}`;
@@ -23,6 +24,7 @@ const bufferDays = 1;
 const nextMeetup = getNextMeetup(bufferDays);
 const dateString = nextMeetup ? formatDateForSentence(nextMeetup.date, 'en-GB') : null;
 const timeString = nextMeetup ? formatTime(nextMeetup.date) : null;
+const yearString = nextMeetup ? new Date(nextMeetup.date).getFullYear() : null;
 const locationName = nextMeetup?.location.name;
 const locationAddress = nextMeetup?.location.address;
 const locationURL = nextMeetup?.location.url;
@@ -33,7 +35,7 @@ const locationURL = nextMeetup?.location.url;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Kiosk Alps Meetup Announcement - {nextMeetup ? ` ${dateString}` : ''}</title>
+    <title>Engineering Kiosk {meetupName} Meetup Announcement - {nextMeetup ? ` ${dateString}` : ''}</title>
     <style>
         body {
             margin: 0;
@@ -185,18 +187,18 @@ const locationURL = nextMeetup?.location.url;
                     </div>
 
                     <div class="content">
-                        <h1>Next Alps Meetup<br>{nextMeetup ? `${dateString}` : ''}</h1>
+                        <h1>Next {meetupName} Meetup<br>{nextMeetup ? `${dateString}` : ''}</h1>
 
-                        <p>We would like to invite you to the next <strong>Engineering Kiosk Alps Meetup</strong>.<br>This time, we will meet at {locationName} in Innsbruck:</p>
+                        <p>We would like to invite you to the next <strong>Engineering Kiosk {meetupName} Meetup</strong>.<br>This time, we will meet at {locationName} in {meetupCity}:</p>
 
                         <div class="event-details">
-                            <p>📅 <strong>Date &amp; Time:</strong><br>{nextMeetup ? ` ${dateString}` : ''}, 2026, doors open at 18:30</p>
+                            <p>📅 <strong>Date &amp; Time:</strong><br>{nextMeetup ? ` ${dateString}` : ''}, {yearString}, doors open at {timeString}</p>
                             <p>🙏 <strong>Hosted by:</strong><br><a href={locationURL}>{locationName}</a></p>
                             <p>📍 <strong>Location:</strong><br>{locationAddress}</p>
                         </div>
 
                         <h2>🎤 Featured Talks</h2>
-                        <p class="language-note">All talks and the meetup will be in English.</p>
+                        {languageNote && <p class="language-note">{languageNote}</p>}
 
                         {nextMeetup.talks.map((talk) => (
 
@@ -211,11 +213,11 @@ const locationURL = nextMeetup?.location.url;
 
                         <div class="button-container">
                             <p style="margin-bottom: 16px;">📝 Reserve your spot and receive an instant calendar invite:</p>
-                            <a href="https://engineeringkiosk.dev/meetup/alps/#register" class="button">Register now<br>so we can plan ahead</a>
+                            <a href={`https://engineeringkiosk.dev/meetup/${meetupUrl}/#register`} class="button">Register now<br>so we can plan ahead</a>
                         </div>
 
                         <div class="sign-off">
-                            <p>Cheers,<br>Wolfi, Tim, Romedius, Christoph, Mirjam</p>
+                            <p>Cheers,<br>{teamSignoff}</p>
                         </div>
                     </div>
 
