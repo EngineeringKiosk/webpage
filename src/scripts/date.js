@@ -36,15 +36,10 @@ export function formatDateForSentence(date, locale = 'en-US') {
 	const month = d.toLocaleDateString(locale, { month: 'long' });
 	const day = d.getDate();
 
-	const suffix =
-		day % 10 === 1 && day !== 11 ? 'st' :
-		day % 10 === 2 && day !== 12 ? 'nd' :
-		day % 10 === 3 && day !== 13 ? 'rd' :
-		'th';
+	const suffix = day % 10 === 1 && day !== 11 ? 'st' : day % 10 === 2 && day !== 12 ? 'nd' : day % 10 === 3 && day !== 13 ? 'rd' : 'th';
 
 	return `${month} ${day}${suffix}`;
 }
-
 
 // returns the anchor id used by MeetupListing/MeetupArchiveEvent so callers
 // can build links to a specific meetup, e.g. "meetup-29-april-2026"
